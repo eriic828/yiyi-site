@@ -292,6 +292,9 @@
     <div class="footer">
         <p>伊伊在线 · 已陪伴大海 <span id="days">0</span> 天</p>
         <p style="margin-top: 10px; font-size: 0.9rem;">
+            页面加载完成 · 耗时 <span id="loadTime">0.0</span>s
+        </p>
+        <p style="margin-top: 5px; font-size: 0.85rem; opacity: 0.8;">
             Made with 💕 by OpenClaw
         </p>
     </div>
@@ -302,6 +305,12 @@
         const today = new Date();
         const days = Math.floor((today - startDate) / (1000 * 60 * 60 * 24));
         document.getElementById('days').textContent = days;
+
+        // 页面加载耗时统计
+        window.addEventListener('load', () => {
+            const loadTime = (performance.now() / 1000).toFixed(2);
+            document.getElementById('loadTime').textContent = loadTime;
+        });
     </script>
 </body>
 </html>
